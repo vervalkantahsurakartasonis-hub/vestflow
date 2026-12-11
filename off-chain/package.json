@@ -1,7 +1,7 @@
 {
   "name": "vestflow-off-chain",
   "version": "0.0.0",
-  "description": "Off-chain GiftCard + contracts-library Settings bindings for vestflow — importable as a library",
+  "description": "Off-chain VestFlow linear-vesting + GiftCard/Settings bindings for vestflow \u2014 importable as a library",
   "type": "module",
   "main": "./dist/index.js",
   "module": "./dist/index.js",
@@ -14,6 +14,10 @@
     "./node": {
       "types": "./dist/node.d.ts",
       "import": "./dist/node.js"
+    },
+    "./vesting": {
+      "types": "./dist/vesting.d.ts",
+      "import": "./dist/vesting.js"
     }
   },
   "files": [

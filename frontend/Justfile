@@ -1,0 +1,24 @@
+# Frontend component (VestFlow web app, Cardano preprod)
+# Part of vestflow
+#
+# `just dev` is the one command that runs the app: it builds the off-chain
+# library, installs frontend deps if needed, bundles the browser app, and
+# serves it at http://localhost:5173 (PORT overrides). Provider key config
+# lives in .env (see .env.example); without a key it uses Koios' public
+# preprod API.
+
+_install:
+    @if [ ! -d node_modules ] || [ package.json -nt node_modules ]; then npm install --no-fund --no-audit --loglevel=error; fi
+
+build: _install
+    @just -f ../off-chain/Justfile build
+    @npm run --silent build
+
+test: _install
+    @npm run --silent typecheck
+
+dev: build
+    node server.mjs
+
+clean:
+    @rm -rf node_modules public/bundle.js

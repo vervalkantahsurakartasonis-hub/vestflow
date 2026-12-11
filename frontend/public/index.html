@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>VestFlow — linear vesting on Cardano</title>
+    <style>
+      :root { color-scheme: light dark; font-family: system-ui, sans-serif; }
+      body { margin: 0 auto; max-width: 880px; padding: 1.5rem 1rem 4rem; line-height: 1.45; }
+      header { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: .5rem; }
+      h1 { margin: 0; } h2 { margin-top: 2rem; }
+      .muted { opacity: .7; font-size: .92em; }
+      .status { min-height: 1.4em; } .status.error { color: #c0392b; }
+      .card { border: 1px solid color-mix(in srgb, currentColor 25%, transparent); border-radius: 12px; padding: 1rem; margin: .75rem 0; }
+      .row { display: flex; gap: .5rem; align-items: center; flex-wrap: wrap; }
+      .spread { justify-content: space-between; }
+      .badge { font-weight: 600; }
+      .bar { height: 10px; border-radius: 5px; background: color-mix(in srgb, currentColor 15%, transparent); overflow: hidden; margin: .5rem 0; }
+      .bar > div { height: 100%; background: #2e9e5b; transition: width .3s; }
+      button { padding: .5rem 1rem; border-radius: 8px; border: 1px solid color-mix(in srgb, currentColor 35%, transparent); background: transparent; color: inherit; cursor: pointer; font: inherit; }
+      button:disabled { opacity: .45; cursor: not-allowed; }
+      form { display: grid; gap: .75rem; }
+      label { display: grid; gap: .25rem; font-size: .95em; }
+      input { padding: .5rem; border-radius: 8px; border: 1px solid color-mix(in srgb, currentColor 35%, transparent); background: transparent; color: inherit; font: inherit; }
+      code { word-break: break-all; }
+    </style>
+  </head>
+  <body>
+    <header>
+      <h1>VestFlow</h1>
+      <div class="row">
+        <span id="wallet" class="muted">No wallet connected</span>
+        <button id="connect" type="button">Connect wallet</button>
+      </div>
+    </header>
+    <p>
+      Linear token vesting for teams &amp; DAOs on Cardano <strong>preprod</strong>,
+      built with cardano-init + IOG ContractsLibrary. A locker locks ADA (or native
+      tokens) for a beneficiary, who claims the vested portion over time; the locker
+      can recover the remainder after the recovery time.
+    </p>
+    <p class="muted">
+      Script address: <code id="script-address">…</code><br />
+      Provider: <span id="provider">…</span>
+    </p>
+    <p id="status" class="status" role="status"></p>
+
+    <h2 id="positions-title">Positions</h2>
+    <button id="refresh" type="button">Refresh</button>
+    <div id="positions"></div>
+
+    <h2>Create a vesting position</h2>
+    <form id="create-form">
+      <label>Beneficiary address (preprod)
+        <input id="beneficiary" required placeholder="addr_test1…" autocomplete="off" />
+      </label>
+      <label>Locker address (your wallet, filled on connect)
+        <input id="locker" readonly placeholder="Connect a wallet" />
+      </label>
+      <label>Amount (ADA)
+        <input id="amount" type="number" min="2" step="any" value="10" required />
+      </label>
+      <label>Vesting start
+        <input id="start" type="datetime-local" required />
+      </label>
+      <label>Vesting end (100% vested)
+        <input id="end" type="datetime-local" required />
+      </label>
+      <label>Recovery time (locker may cancel after this)
+        <input id="recovery" type="datetime-local" required />
+      </label>
+      <button type="submit">Lock vesting position</button>
+      <p class="muted">
+        Schedule must satisfy start &lt; end &lt; recovery. The lock is validated
+        off-chain before building, because the chain does not validate locks.
+      </p>
+    </form>
+
+    <script src="/bundle.js"></script>
+  </body>
+</html>
