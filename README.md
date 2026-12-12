@@ -62,6 +62,15 @@ blueprint bundled in `@contracts-library/meshjs`:
 | Linear vesting script address (preprod) | `addr_test1wq3dukum8kmu960hemu584wg5mnxwxf3zsege9nkya4ghvg0mmkaq` |
 | Policy IDs | None minted by VestFlow itself — positions can vest any existing native token; the bundle in each datum names its policy IDs |
 
+Own-wallet preprod proof (12 Dec 2026, lock 5 tADA over a 10-minute window,
+claim mid-vesting, cancel after recovery):
+
+| Step | Transaction |
+|---|---|
+| Lock | [`5c85b827e3f5a483451506576e55ccc02efa46f97f5ef73ee0024a6627578208`](https://preprod.cexplorer.io/tx/5c85b827e3f5a483451506576e55ccc02efa46f97f5ef73ee0024a6627578208) |
+| Claim | [`dfceaec7466f3f76020f7e7e3905d2a1434398231cd6e55e873eab391beba43a`](https://preprod.cexplorer.io/tx/dfceaec7466f3f76020f7e7e3905d2a1434398231cd6e55e873eab391beba43a) |
+| Cancel | [`f74b28b756cecb66f4524a24580f557fe3a62cb3de2ab6db7bdd781b0a80d542`](https://preprod.cexplorer.io/tx/f74b28b756cecb66f4524a24580f557fe3a62cb3de2ab6db7bdd781b0a80d542) |
+
 The scaffold's gift-card example is retained alongside VestFlow (see below);
 its validators are parameterised per gift card / Settings instance, so they
 have no single fixed address. Their unparameterised compiled hashes in
